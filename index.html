@@ -2797,7 +2797,7 @@ button:focus-visible{outline:2px solid #79aaff;outline-offset:2px}
 .mf-on .mf-title span{animation:mfIn 1.1s cubic-bezier(.22,.75,.22,1) forwards;animation-delay:calc(var(--i)*.1s)}
 @keyframes mfIn{to{opacity:1;transform:none;filter:none}}
 @keyframes mfFade{to{opacity:1}}
-.mf-hint{margin:18px 0 0;font-size:12px;font-weight:600;letter-spacing:.18em;color:#c3d3f0;text-shadow:0 1px 8px rgba(6,9,18,.95);opacity:0}
+.mf-hint{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);margin:0;text-align:center;pointer-events:none;font-size:12px;font-weight:600;letter-spacing:.18em;color:#c3d3f0;text-shadow:0 1px 8px rgba(6,9,18,.95);opacity:0}
 .mf-hint-on .mf-hint{animation:mfHint 1s ease forwards}
 @keyframes mfHint{to{opacity:.85}}
 #mfIntro.mf-out .mf-hint{animation:none;opacity:0}
@@ -2809,8 +2809,8 @@ button:focus-visible{outline:2px solid #79aaff;outline-offset:2px}
   <canvas id="mfIntroCanvas"></canvas>
   <div class="mf-copy">
     <h1 class="mf-title" aria-label="Mofira"><span style="--i:0">M</span><span style="--i:1">O</span><span style="--i:2">F</span><span style="--i:3">I</span><span style="--i:4">R</span><span style="--i:5">A</span></h1>
-    <p class="mf-hint">ketuk 2× untuk melewati</p>
   </div>
+  <p class="mf-hint">ketuk 2× untuk melewati</p>
 
 </div>
 <script>
@@ -2864,7 +2864,7 @@ function frame(now){
   var ga=seg(t,.5,2)*.26;if(ga>0){var gr=cx.createRadialGradient(CX,CY,0,CX,CY,L0*2.4);gr.addColorStop(0,'rgba(90,145,245,'+ga+')');gr.addColorStop(1,'rgba(90,145,245,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);}
   hero(t);cx.restore();
   if(t>=5.4&&t<8.2&&!on){on=true;ov.classList.add('mf-on');}
-  if(t>=3&&t<8.2&&!ov._h){ov._h=1;ov.classList.add('mf-hint-on');}
+  if(t>=5&&t<8.2&&!ov._h){ov._h=1;ov.classList.add('mf-hint-on');}
   if(t>=8.2&&!out){out=true;ov.classList.add('mf-out');}
   if(pr>0){var r=-90+eo(pr)*(MR/D+190),m='radial-gradient(circle at '+CX/D+'px '+CY/D+'px,transparent '+Math.max(r,0)+'px,#000 '+(r+90)+'px)';ov.style.webkitMaskImage=m;ov.style.maskImage=m;}
   if(t>=10){end();return;}
