@@ -2803,6 +2803,73 @@ button:focus-visible{outline:2px solid #79aaff;outline-offset:2px}
 #mfIntro.mf-out .mf-hint{animation:none;opacity:0}
 #mfIntro.mf-out .mf-copy{opacity:0;transform:translateY(-10px) scale(1.05)}
 </style>
+
+<style>
+/* Mofira dictionary presentation refinement:
+   Kanji mode = Kanji tile + reading outside.
+   Vocabulary mode = Kana tile + Kanji outside + Indonesian meaning below. */
+.dictionary-item{align-items:center;min-width:0;gap:11px}
+.dictionary-kanji{
+  flex:0 0 auto;min-width:46px;max-width:118px;min-height:47px;height:auto;
+  padding:7px 6px;display:flex;align-items:center;justify-content:center;
+  text-align:center;line-height:1.15;white-space:normal;overflow:hidden;
+  overflow-wrap:anywhere;word-break:normal;letter-spacing:-.035em;
+}
+.dictionary-tile-reading{font-weight:650;letter-spacing:0;font-family:'Noto Sans JP',sans-serif}
+.dictionary-tile-kanji{font-family:'Noto Sans JP',sans-serif}
+.dictionary-word-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.dictionary-word-top{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.dictionary-word-top b{
+  display:block;min-width:0;max-width:100%;flex:0 1 auto;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 14px 'Noto Sans JP',sans-serif;line-height:1.25;color:#e8efff;
+}
+.dictionary-word-top .dictionary-outside-reading{font-size:13px;color:#c7d9f5;letter-spacing:.015em}
+.dictionary-word-top .dictionary-outside-kanji{font-size:14px;color:#edf3ff}
+.dictionary-type{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+.dictionary-item-meaning{
+  display:block;min-width:0;max-width:100%;font-size:9px;line-height:1.35;
+  color:#8e9db7;white-space:normal;overflow-wrap:anywhere;
+}
+.dictionary-chevron{flex:0 0 auto}
+@media(max-width:360px){
+  .dictionary-item{gap:8px;padding:10px}
+  .dictionary-kanji{max-width:108px}
+  .dictionary-word-top b{font-size:12px}
+  .dictionary-word-top .dictionary-outside-reading{font-size:12px}
+  .dictionary-item-meaning{font-size:8px}
+  .dictionary-type{font-size:5.5px;padding:3px 4px}
+}
+</style>
+
+
+<style id="mofira-dictionary-horizontal-fix">
+/* Dictionary study tiles: keep Kanji/Kana horizontal, never wrap glyphs vertically. */
+.dictionary-kanji,
+.dictionary-kanji.dictionary-tile-reading,
+.dictionary-kanji.dictionary-tile-kanji{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-width:54px!important;
+  max-width:136px!important;
+  height:47px!important;
+  min-height:47px!important;
+  padding:0 9px!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  line-break:strict!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  line-height:1!important;
+}
+.dictionary-tile-reading{font-family:'Noto Sans JP',sans-serif!important;letter-spacing:0!important}
+.dictionary-word-info{min-width:0!important;flex:1 1 auto!important}
+</style>
+
 </head>
 <body>
 <div id="mfIntro" role="dialog" aria-label="Pembuka Mofira">
@@ -4534,24 +4601,62 @@ function renderDictionary() {
   $('#dictionaryList').innerHTML = '';
   const visible = matches.slice(0, dictionaryVisibleLimit);
   visible.forEach(item => {
-    const button = document.createElement('button'); button.className = 'dictionary-item'; button.type = 'button';
-    const kanji = document.createElement('span'); kanji.className = 'dictionary-kanji';
-    const badgeChars=Array.from(String(item.word||''));
-    const badgeText=badgeChars.length>6?`${badgeChars.slice(0,5).join('')}…`:badgeChars.join('');
-    const badgeLength=Math.max(1,Array.from(badgeText).length);
-    const badgeFont=Math.max(11,Math.min(23,Math.floor(52/badgeLength)));
-    const badgeWidth=Math.max(46,Math.min(104,Math.ceil(badgeLength*badgeFont+16)));
-    kanji.textContent=badgeText;kanji.title=item.word;kanji.style.width=`${badgeWidth}px`;kanji.style.fontSize=`${badgeFont}px`;
-    const info = document.createElement('span'); info.className = 'dictionary-word-info';
-    const top = document.createElement('span'); top.className = 'dictionary-word-top';
-    const word = document.createElement('b'); word.textContent = item.word;
-    const reading = document.createElement('small'); reading.textContent = item.reading;
-    const type = document.createElement('span'); type.className = 'dictionary-type'; type.textContent = `${item.typeLabel} · L${item.lesson}`;
-    top.append(word, reading, type);
-    const meaning = document.createElement('span'); meaning.textContent = item.meaning;
+    const isVocabulary = focus === 'vocabulary';
+    const button = document.createElement('button');
+    button.className = `dictionary-item ${isVocabulary ? 'dictionary-item-vocabulary' : 'dictionary-item-kanji'}`;
+    button.type = 'button';
+
+    // The square always contains the study cue: Kanji for Kanji mode,
+    // Kana reading for Vocabulary mode. Never repeat that cue in the text column.
+    const tileText = String((isVocabulary ? item.reading : item.word) || item.word || '').trim();
+    const tile = document.createElement('span');
+    tile.className = `dictionary-kanji ${isVocabulary ? 'dictionary-tile-reading' : 'dictionary-tile-kanji'}`;
+    const tileLength = Math.max(1, Array.from(tileText).length);
+    // Keep Kana readings on one line. Give the tile enough width for full-width
+    // Japanese glyphs, then gently reduce the font for longer readings.
+    const baseTileFont = tileLength <= 4 ? 22 : tileLength <= 6 ? 18 : tileLength <= 8 ? 15 : 13;
+    const tileWidth = Math.max(54, Math.min(136, Math.ceil(tileLength * baseTileFont + 20)));
+    const tileFont = Math.max(9, Math.min(baseTileFont, Math.floor((tileWidth - 18) / tileLength)));
+    tile.textContent = tileText;
+    tile.title = tileText;
+    tile.style.width = `${tileWidth}px`;
+    tile.style.fontSize = `${tileFont}px`;
+
+    const info = document.createElement('span');
+    info.className = 'dictionary-word-info';
+    const top = document.createElement('span');
+    top.className = 'dictionary-word-top';
+
+    // Kanji mode: show the reading outside the Kanji tile.
+    // Vocabulary mode: show the Kanji form outside the Kana tile; if no Kanji
+    // form exists, keep the line clean instead of repeating the Kana reading.
+    const outsideText = isVocabulary
+      ? String(item.kanji || '').trim()
+      : String(item.reading || '').trim();
+    if (outsideText && outsideText !== tileText) {
+      const word = document.createElement('b');
+      word.className = isVocabulary ? 'dictionary-outside-kanji' : 'dictionary-outside-reading';
+      word.textContent = outsideText;
+      top.append(word);
+    }
+
+    const type = document.createElement('span');
+    type.className = 'dictionary-type';
+    type.textContent = `${item.typeLabel} · L${item.lesson}`;
+    top.append(type);
+
+    const meaning = document.createElement('span');
+    meaning.className = 'dictionary-item-meaning';
+    meaning.textContent = item.meaning;
     info.append(top, meaning);
-    const arrow = document.createElement('span'); arrow.className = 'dictionary-chevron'; arrow.textContent = '›';
-    button.append(kanji, info, arrow); button.addEventListener('click', () => openDictionaryItem(item));
+
+    const arrow = document.createElement('span');
+    arrow.className = 'dictionary-chevron';
+    arrow.textContent = '›';
+
+    button.setAttribute('aria-label', `${outsideText || tileText}. ${item.meaning}. Lesson ${item.lesson}`);
+    button.append(tile, info, arrow);
+    button.addEventListener('click', () => openDictionaryItem(item));
     $('#dictionaryList').append(button);
   });
   let moreButton = $('#dictionaryLoadMore');
