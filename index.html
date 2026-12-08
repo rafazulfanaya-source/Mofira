@@ -2821,7 +2821,7 @@ button:focus-visible{outline:2px solid #79aaff;outline-offset:2px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mofira">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>#mfIntro{position:fixed;inset:0;z-index:2147483000;background:#000000;overflow:hidden;touch-action:none;overscroll-behavior:none;font-family:'Manrope','DM Sans',-apple-system,'Segoe UI',sans-serif;color:#f3f6ff;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+<style>#mfIntro{position:fixed;inset:0;z-index:2147483000;background:#080b14;overflow:hidden;touch-action:none;overscroll-behavior:none;font-family:'Manrope','DM Sans',-apple-system,'Segoe UI',sans-serif;color:#f3f6ff;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #mfIntroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mf-copy{z-index:1;isolation:isolate;position:absolute;left:0;right:0;top:66%;text-align:center;pointer-events:none;padding:0 20px;transition:opacity .6s ease,transform .8s ease}
 .mf-title{margin:0;font-size:clamp(30px,10vw,52px);font-weight:800;letter-spacing:.3em;padding-left:.3em;color:#fff;text-shadow:0 2px 14px rgba(6,9,18,.9),0 0 30px rgba(75,131,255,.55)}
@@ -2979,10 +2979,10 @@ function end(){fadeSnd();cancelAnimationFrame(raf);window.removeEventListener('r
 function frame(now){
   if(t0===null)t0=now;var t=cur=(now-t0)/1000+off,i,bp=seg(t,3,6.5);
   var g=cx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'#000000');
-  g.addColorStop(.035,'#000000');
-  g.addColorStop(.08,mix([3,5,11],[4,8,16],bp));
-  g.addColorStop(.16,mix([6,10,20],[7,13,27],bp));
+  g.addColorStop(0,'#080b14');
+  g.addColorStop(.035,'#080b14');
+  g.addColorStop(.1,mix([8,11,20],[8,13,26],bp));
+  g.addColorStop(.22,mix([8,12,24],[9,17,36],bp));
   g.addColorStop(.38,mix([8,13,27],[10,22,48],bp));
   g.addColorStop(.52,mix([11,17,34],[18,43,96],bp*.85));
   g.addColorStop(.68,mix([8,13,27],[10,22,48],bp));
@@ -3003,8 +3003,8 @@ function frame(now){
   var ga=seg(t,.5,2)*.26;if(ga>0){var gr=cx.createRadialGradient(CX,CY,0,CX,CY,L0*2.4);gr.addColorStop(0,'rgba(90,145,245,'+ga+')');gr.addColorStop(1,'rgba(90,145,245,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);}
   hero(t);cx.restore();
   var eb=cx.createLinearGradient(0,0,0,H),u,a;
-  for(i=0;i<=16;i++){u=i/16;a=(1-u*u*(3-2*u)).toFixed(3);eb.addColorStop(.04+u*.13,'rgba(0,0,0,'+a+')');eb.addColorStop(.955-u*.2,'rgba(8,11,20,'+a+')');}
-  eb.addColorStop(0,'rgba(0,0,0,1)');eb.addColorStop(1,'rgba(8,11,20,1)');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
+  for(i=0;i<=16;i++){u=i/16;a=(1-u*u*(3-2*u)).toFixed(3);eb.addColorStop(.045+u*.2,'rgba(8,11,20,'+a+')');eb.addColorStop(.955-u*.2,'rgba(8,11,20,'+a+')');}
+  eb.addColorStop(0,'rgba(8,11,20,1)');eb.addColorStop(1,'rgba(8,11,20,1)');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
   if(!padOn&&run()&&t<8){padOn=true;pad();}
   while(si<ev.length&&ev[si].t<=t){if(t-ev[si].t<.35)ev[si].f();si++;}
   if(t>=5.4&&t<8.2&&!on){on=true;ov.classList.add('mf-on');}
@@ -3214,7 +3214,6 @@ snd();layout();window.addEventListener('resize',layout);raf=requestAnimationFram
           <section class="settings-group enter-item">
             <div class="settings-group-title"><span class="settings-group-icon"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M4.2 5.2l1.4 1.4m12.8 10.8 1.4 1.4M3 12h2m14 0h2M4.2 18.8l1.4-1.4M18.4 6.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Pengalaman</b><small>Interaksi aplikasi</small></span></div>
             <div class="settings-group-body">
-              <div class="setting-row"><span class="setting-copy"><b>Haptic feedback</b><small>Getaran ringan</small></span><button class="switch is-on" data-setting="haptics" role="switch" aria-checked="true" aria-label="Haptic feedback"><span></span></button></div>
               <div class="setting-row"><span class="setting-copy"><b>Sound effects</b><small>Feedback suara tombol dan hasil latihan</small></span><button class="switch is-on" data-setting="sound" role="switch" aria-checked="true" aria-label="Sound effects"><span></span></button></div>
               <div class="setting-row ambient-music-row"><span class="setting-copy"><b>Ambient belajar</b><small>Ambient Nemophilia · loop lembut</small></span><button class="switch is-on" data-setting="ambientMusic" role="switch" aria-checked="true" aria-label="Musik latar"><span></span></button></div>
 
@@ -3815,7 +3814,7 @@ function remapLegacyCardId(id, type) {
 
 
 const DEFAULT_STATE = {
-  settings: { animations:true, reduceMotion:false, haptics:true, sound:true, ambientMusic:true, ambientVolume:100, dailyGoal:20, dailyCardGoal:10, focusMode:'kanji' },
+  settings: { animations:true, reduceMotion:false, sound:true, ambientMusic:true, ambientVolume:100, dailyGoal:20, dailyCardGoal:10, focusMode:'kanji' },
   profile: { nickname:'' },
   meta: { lastSeenVersion:'', notificationsReadVersion:'', kanjiLesson14NoticeSeen:false, ambientDefaultApplied:true, soundEffectsDefaultV155Applied:false },
   progress: { learned:0, percent:0, known:0, unknown:0, sessionIndex:0, learnedCards:[], sessions:0, deckType:'kanji', lessonFilter:'all', dictionaryLesson:'all', quizCorrect:0, quizWrong:0, wrongAnswers:[], quizItemCycles:{}, quizModeCursors:{}, quizRecentVariants:[] },
@@ -3845,6 +3844,7 @@ function safeLoad() {
       recentSearches: Array.isArray(parsed.recentSearches) ? parsed.recentSearches.slice(0,6) : []
     };
     delete loaded.settings.accent;
+    delete loaded.settings.haptics; // Haptic feedback is always enabled; remove the legacy preference.
     loaded.settings.dailyGoal = [10,20,30,45,60].includes(Number(loaded.settings.dailyGoal)) ? Number(loaded.settings.dailyGoal) : 20;
     loaded.settings.dailyCardGoal = [5,10,15,20,30].includes(Number(loaded.settings.dailyCardGoal)) ? Number(loaded.settings.dailyCardGoal) : 10;
     loaded.settings.ambientVolume = 100;
@@ -4440,7 +4440,7 @@ function showToast(message) {
 }
 function feedback(kind='tap'){
   feedbackSerial+=1;
-  if(state.settings.haptics&&navigator.vibrate){try{navigator.vibrate(kind==='success'?[8,24,8]:kind==='error'?[15,20,15]:7);}catch(_){}}
+  if(navigator.vibrate){try{navigator.vibrate(kind==='success'?[8,24,8]:kind==='error'?[15,20,15]:7);}catch(_){}}
   if(!state.settings.sound)return;
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass)return;
