@@ -2860,34 +2860,22 @@ button:focus-visible{outline:2px solid #79aaff;outline-offset:2px}
 
 </style>
 
-<style id="mofira-v169-edge-gradient">
-/* v1.6.9: pure-black top edge for the status bar; the lower edge returns to
-   Mofira navy so the app blends into the phone's bottom navigation area. */
-html {
-  background: linear-gradient(180deg, #000000 0%, #000000 5%, #08152a 30%, #08152a 100%);
-  background-color: #08152a;
-}
+<style id="mofira-v171-edge-gradient">
+/* v1.7.1: bottom edge mirrors the top edge exactly (same black, same fade length)
+   so the app merges with both black Android system bars. */
+html { background: #000; background-color: #000; }
 body {
-  background-color: #08152a;
+  background-color: #000;
   background-image:
     radial-gradient(ellipse 84% 54% at 50% 48%, rgba(24, 78, 178, .20) 0%, rgba(18, 52, 116, .12) 48%, transparent 78%),
     linear-gradient(180deg,
-      #000000 0%,
-      #000000 4%,
-      #02040a 10%,
-      #050a15 20%,
-      #09152b 39%,
-      #0a1730 51%,
-      #081428 67%,
-      #08152a 82%,
-      #09172d 92%,
-      #08152a 100%);
+      #000000 0%, #000000 3.5%, #010206 7%, #03060d 13%, #050b17 22%,
+      #09152b 39%, #0a1730 51%, #081428 64%,
+      #050b17 78%, #03060d 87%, #010206 93%, #000000 96.5%, #000000 100%);
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
 }
-/* Keep the upper system-bar edge black. The lower vignette is blue-navy,
-   not black, so the safe-area/navigation region remains visually connected. */
 body::after {
   content: "";
   position: fixed;
@@ -2896,18 +2884,21 @@ body::after {
   pointer-events: none;
   background:
     linear-gradient(180deg,
-      #000000 0%,
-      #000000 5%,
-      rgba(0, 0, 0, .94) 9%,
-      rgba(0, 0, 0, .66) 15%,
-      rgba(0, 0, 0, .24) 23%,
-      transparent 32%,
-      transparent 68%,
-      rgba(7, 17, 35, .025) 77%,
-      rgba(7, 17, 35, .05) 85%,
-      rgba(7, 17, 35, .08) 93%,
-      rgba(8, 21, 42, .10) 100%),
-    radial-gradient(ellipse 100% 94% at 50% 49%, transparent 45%, rgba(5, 17, 38, .16) 100%);
+      #000000 0%, #000000 4%, rgba(0,0,0,.8) 7.5%, rgba(0,0,0,.5) 11%,
+      rgba(0,0,0,.24) 15%, rgba(0,0,0,.08) 19%, transparent 24%,
+      transparent 76%, rgba(0,0,0,.08) 81%, rgba(0,0,0,.24) 85%,
+      rgba(0,0,0,.5) 89%, rgba(0,0,0,.8) 92.5%, #000000 96%, #000000 100%),
+    radial-gradient(ellipse 100% 94% at 50% 49%, transparent 45%, rgba(0,0,0,.24) 100%);
+}
+/* Solid black foot under the floating nav, above page content but below the nav itself. */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: calc(36px + env(safe-area-inset-bottom, 0px));
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.7) 55%, #000000 100%);
 }
 </style>
 </head>
@@ -2969,10 +2960,10 @@ function frame(now){
   g.addColorStop(.38,mix([8,13,27],[10,22,48],bp));
   g.addColorStop(.52,mix([11,17,34],[18,43,96],bp*.85));
   g.addColorStop(.68,mix([8,13,27],[10,22,48],bp));
-  g.addColorStop(.84,mix([7,17,35],[8,21,42],bp));
-  g.addColorStop(.93,mix([8,20,40],[9,22,44],bp));
-  g.addColorStop(.975,'#08152a');
-  g.addColorStop(1,'#08152a');
+  g.addColorStop(.8,mix([4,8,16],[5,11,24],bp));
+  g.addColorStop(.89,mix([1,2,5],[2,4,9],bp));
+  g.addColorStop(.965,'#000000');
+  g.addColorStop(1,'#000000');
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
   var pr=seg(t,8.2,10),z=1+seg(t,0,8.2)*.05+eo(pr)*.55;
   cx.save();cx.translate(CX,CY);cx.scale(z,z);cx.translate(-CX,-CY);
@@ -2985,8 +2976,8 @@ function frame(now){
   for(k=0;k<2;k++){var rp=seg(t,3.3+k*.45,5+k*.45);if(rp>0&&rp<1){cx.strokeStyle='rgba(150,195,255,'+(.5*(1-rp))+')';cx.lineWidth=D*(2.2-rp*1.6);cx.beginPath();cx.arc(CX,CY,L0*(.9+eo(rp)*2.6),0,PI2);cx.stroke();}}
   var ga=seg(t,.5,2)*.26;if(ga>0){var gr=cx.createRadialGradient(CX,CY,0,CX,CY,L0*2.4);gr.addColorStop(0,'rgba(90,145,245,'+ga+')');gr.addColorStop(1,'rgba(90,145,245,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);}
   hero(t);cx.restore();
-  var eb=cx.createLinearGradient(0,0,0,H),es=[[0,1,0],[.04,1,0],[.07,.9,0],[.10,.68,0],[.13,.42,0],[.16,.2,0],[.19,.07,0],[.22,0,0],[.84,0,1],[.88,.12,1],[.92,.38,1],[.95,.68,1],[.98,.92,1],[1,1,1]];
-  for(i=0;i<es.length;i++)eb.addColorStop(es[i][0],(es[i][2]?'rgba(8,21,42,':'rgba(0,0,0,')+es[i][1]+')');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
+  var eb=cx.createLinearGradient(0,0,0,H),es=[[0,1],[.045,1],[.07,.85],[.095,.62],[.12,.4],[.145,.22],[.17,.1],[.2,.03],[.23,0],[.77,0],[.8,.03],[.83,.1],[.855,.22],[.88,.4],[.905,.62],[.93,.85],[.955,1],[1,1]];
+  for(i=0;i<es.length;i++)eb.addColorStop(es[i][0],'rgba(0,0,0,'+es[i][1]+')');cx.fillStyle=eb;cx.fillRect(0,0,W,H);
   if(t>=5.4&&t<8.2&&!on){on=true;ov.classList.add('mf-on');}
   if(t>=5&&t<8.2&&!ov._h){ov._h=1;ov.classList.add('mf-hint-on');}
   if(t>=8.2&&!out){out=true;ov.classList.add('mf-out');}
