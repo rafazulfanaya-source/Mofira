@@ -3,7 +3,7 @@
  * Dictionary readings are persisted separately in localStorage by index.html.
  */
 const CACHE_PREFIX = 'mofira-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}1.8.5`;
+const CACHE_NAME = `${CACHE_PREFIX}1.8.7`;
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('./index.html', APP_SCOPE).href;
 const OPTIONAL_SHELL_URLS = [
